@@ -1,6 +1,0 @@
-Processing step,Records,Share of raw (%)
-Records on analysed service days,2241875,100.0
-Records with valid timestamp and coordinates,2241875,100.0
-Records whose trip exists in the static GTFS,2241875,100.0
-Records within the scheduled trip time window (+-3 h),2237960,99.82536938946194
-After removing duplicate GPS timestamps,2221643,99.09754112071369

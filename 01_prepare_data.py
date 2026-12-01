@@ -36,6 +36,7 @@ import pandas as pd
 
 import config as C
 import common as U
+import zipfile
 
 U.ensure_dirs()
 steps = []          # number of records remaining after each cleaning step
@@ -51,8 +52,14 @@ USECOLS = ["tripId", "startDate", "routeId", "stopId", "stopSequence",
            "nextStopId", "shapeSegment_nextStopId", "shapeSegment_currentPosition"]
 TEXT_COLS = {c: str for c in ["tripId", "startDate", "routeId", "stopId", "nextStopId",
                               "routeDirection", "vehicleDescription", "lastUpdated"]}
-raw = pd.read_csv(C.HISTORY_CSV, sep=";", encoding="utf-8-sig",
-                  usecols=USECOLS, dtype=TEXT_COLS, low_memory=False)
+# The CSV is read directly from the ZIP file. The file inside the archive is the one
+# whose name starts with "zet_history" (case-insensitive), e.g. ZEt_history.csv.
+with zipfile.ZipFile(C.HISTORY_CSV) as zf:
+    member = next(n for n in zf.namelist()
+                  if Path(n).name.lower().startswith("zet_history") and not n.startswith("__MACOSX"))
+    with zf.open(member) as f:
+        raw = pd.read_csv(f, sep=";", encoding="utf-8-sig",
+                          usecols=USECOLS, dtype=TEXT_COLS, low_memory=False)
 U.log(f"Loaded {len(raw):,} records, {raw.startDate.nunique()} different service days.")
 
 # Preview of the loaded records.

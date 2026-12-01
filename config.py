@@ -14,16 +14,14 @@ ROOT = Path(__file__).resolve().parent
 
 # Input data (folder data/):
 DATA_DIR = ROOT / "data"
-HISTORY_CSV = DATA_DIR / "ZET_History.csv"                      # export of the TripHistory table
-if not HISTORY_CSV.exists() and HISTORY_CSV.with_suffix(".zip").exists():
-    HISTORY_CSV = HISTORY_CSV.with_suffix(".zip")               # the CSV can also be stored zipped
+HISTORY_CSV = DATA_DIR / "ZET_History.zip"      # ZIP with the export of the TripHistory table           # the CSV can also be stored zipped            # the CSV can also be stored zipped
 
 # Static GTFS: all other ZIP files in the data/ folder are treated as versions of the
 # static GTFS feed (they do not have to be extracted). ZET publishes a new version
 # every few weeks, and the trips in a new version receive new identifiers
 # (e.g., 0_1_... -> 0_11_...). Script 01 selects, for EACH DAY, the version that
 # contains the trips of that day (selection result: table results/tables/Q_gtfs_versions).
-GTFS_ZIPS = sorted(p for p in DATA_DIR.glob("*.zip") if p.stem != "ZET_History")
+GTFS_ZIPS = sorted(p for p in DATA_DIR.glob("*.zip") if p.name.lower() != "zet_history.zip")
 GTFS_FEED_FOR_DATE = {}       # manual selection (otherwise automatic), e.g. {"20260112": "tld-1071-202601090015"}
 MIN_FEED_MATCH_PCT = 90       # a day is analysed only if the selected version contains >= 90 % of its trips
 
