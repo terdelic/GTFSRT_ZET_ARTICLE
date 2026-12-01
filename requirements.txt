@@ -1,0 +1,11 @@
+numpy>=1.24
+pandas>=2.0
+pyarrow>=12
+matplotlib>=3.7
+scipy>=1.10
+lightgbm>=4.0
+xgboost>=2.0
+pillow>=10        # OpenStreetMap basemap in 08_methods_figures.py
+tzdata            # time zones (required on Windows)
+scikit-learn>=1.3 # optional: MLP model (RUN_MLP = True in config.py)
+ipykernel         # optional: running the "# %%" cells in VS Code

@@ -1,0 +1,14 @@
+# Intermediate results and caches
+work/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Virtual environment / IDE
+.venv/
+venv/
+.vscode/
+.idea/
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
